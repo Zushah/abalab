@@ -1,0 +1,8 @@
+#!/usr/bin/env julia
+
+project = dirname(dirname(abspath(@__FILE__)))
+Base.ACTIVE_PROJECT[] == project || Base.load_path_expand("@") == project ||
+    pushfirst!(LOAD_PATH, project)
+
+using Abalab
+exit(Abalab.main())
